@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Nguyên tố Boron (B)</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#0d1b2a,#1b263b,#415a77,#0d1b2a);
+    background-size:300% 300%;
+    animation:gradientMove 12s ease infinite;
+    color:white;
+    padding-bottom:50px;
+}
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+h1{
+    text-align:center;
+    margin-top:30px;
+    font-size:42px;
+    text-shadow:0 0 18px #6aaaff;
+}
+
+/* Card */
+.card{
+    width:90%;
+    max-width:900px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.08);
+    box-shadow:0 0 25px rgba(150,200,255,0.25);
+    backdrop-filter:blur(10px);
+}
+.section-title{
+    font-size:26px;
+    margin-bottom:10px;
+    color:#a3c9ff;
+    text-shadow:0 0 8px #d2e6ff;
+}
+
+/* Atom */
+.atom-container{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+.atom{
+    position:relative;
+    width:450px;
+    height:450px;
+}
+.nucleus{
+    position:absolute;
+    width:120px;height:120px;
+    background:#9cc9ff;
+    color:black;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    font-weight:bold;
+    font-size:20px;
+    box-shadow:0 0 25px #c7e2ff;
+}
+
+.orbit{
+    position:absolute;
+    border:2px solid rgba(255,255,255,0.3);
+    border-radius:50%;
+    animation:rotate linear infinite;
+}
+.electron{
+    width:15px;height:15px;
+    background:#9cd0ff;
+    border-radius:50%;
+    position:absolute;
+    top:-8px;left:50%;
+    transform:translateX(-50%);
+    box-shadow:0 0 10px #cde9ff;
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.orbit.k{width:140px;height:140px;top:155px;left:155px;animation-duration:4s;}
+.orbit.l{width:240px;height:240px;top:105px;left:105px;animation-duration:7s;}
+</style>
+</head>
+
+<body>
+
+<h1>Nguyên tố Boron (B)</h1>
+
+<!-- Thông tin cơ bản -->
+<div class="card">
+<div class="section-title">Thông tin cơ bản</div>
+<p><b>Kí hiệu:</b> B</p>
+<p><b>Tên tiếng Việt:</b> Bo</p>
+<p><b>Tên tiếng Anh:</b> Boron</p>
+<p><b>Phiên âm:</b> /ˈbɔːrɒn/</p>
+<p><b>Số hiệu nguyên tử:</b> 5</p>
+<p><b>Nguyên tử khối:</b> 10.81</p>
+<p><b>Độ âm điện:</b> 2.04</p>
+<p><b>Nhóm:</b> IIIA (13)</p>
+<p><b>Chu kì:</b> 2</p>
+<p><b>Cấu hình electron:</b> 1s² 2s² 2p¹</p>
+<p><b>Số oxi hóa:</b> +3</p>
+</div>
+
+<!-- Phát âm -->
+<div class="card">
+<div class="section-title">Phát âm</div>
+<button onclick="speak('Boron','en-GB')">Anh - UK</button>
+<button onclick="speak('Boron','en-US')">Anh - US</button>
+<button onclick="speak('Bo','vi-VN')">Tiếng Việt</button>
+</div>
+
+<script>
+function speak(text,lang){
+    let u=new SpeechSynthesisUtterance(text);
+    u.lang=lang;
+    speechSynthesis.speak(u);
+}
+</script>
+
+<!-- Atom -->
+<div class="card">
+<div class="section-title">Mô hình nguyên tử — Electron động</div>
+
+<div class="atom-container">
+<div class="atom">
+
+<div class="nucleus">B<br>Z=5</div>
+
+<!-- K -->
+<div class="orbit k">
+<div class="electron"></div>
+<div class="electron" style="transform:rotate(180deg) translateX(70px);"></div>
+</div>
+
+<!-- L -->
+<div class="orbit l">
+<script>
+let L = document.currentScript.parentNode;
+let totalL = 3;
+for(let i=0;i<totalL;i++){
+    let e=document.createElement("div");
+    e.className="electron";
+    e.style.transform=`rotate(${(360/totalL)*i}deg) translateX(120px)`;
+    L.appendChild(e);
+}
+</script>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- Tính chất vật lí -->
+<div class="card">
+<div class="section-title">Tính chất vật lí</div>
+<ul>
+<li>Phi kim rắn, màu đen.</li>
+<li>Dạng tinh thể rất cứng.</li>
+<li>Nhiệt độ nóng chảy cao: 2076°C.</li>
+<li>Dẫn điện kém.</li>
+</ul>
+</div>
+
+<!-- Tính chất hoá học -->
+<div class="card">
+<div class="section-title">Tính chất hóa học</div>
+<ul>
+<li>B là phi kim hoạt động yếu.</li>
+<li>Phản ứng với halogen:  
+B + 3Cl₂ → 2BCl₃</li>
+<li>Tác dụng với O₂ khi đun nóng:  
+4B + 3O₂ → 2B₂O₃</li>
+<li>Tác dụng với kiềm nóng chảy:  
+2B + 6NaOH → 2Na₃BO₃ + 3H₂</li>
+</ul>
+</div>
+
+<!-- Ứng dụng -->
+<div class="card">
+<div class="section-title">Ứng dụng</div>
+<ul>
+<li>Dùng chế tạo bo sợi (boron fiber) siêu bền.</li>
+<li>Dùng trong sản xuất thủy tinh chịu nhiệt (Pyrex).</li>
+<li>Hợp chất boron dùng trong chất tẩy rửa và phân bón.</li>
+<li>Boron carbide (B₄C) dùng làm áo giáp.</li>
+</ul>
+</div>
+
+<!-- Phương trình minh hoạ -->
+<div class="card">
+<div class="section-title">Phương trình hóa học tiêu biểu</div>
+<ul>
+<li>4B + 3O₂ → 2B₂O₃</li>
+<li>B + 3F₂ → BF₃</li>
+<li>2B + 6NaOH → 2Na₃BO₃ + 3H₂</li>
+</ul>
+</div>
+
+</body>
+</html>
